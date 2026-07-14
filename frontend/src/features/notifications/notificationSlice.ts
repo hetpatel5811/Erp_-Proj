@@ -1,0 +1,2 @@
+import { createSlice, PayloadAction } from "@reduxjs/toolkit"; export interface Notification {id:string;title:string;body:string;read_at:string|null}
+const slice=createSlice({name:"notifications",initialState:[] as Notification[],reducers:{received:(state,action:PayloadAction<Notification>)=>{state.unshift(action.payload)},read:(state,action:PayloadAction<string>)=>{const n=state.find(x=>x.id===action.payload);if(n)n.read_at=new Date().toISOString()}}}); export const {received,read}=slice.actions; export default slice.reducer;
